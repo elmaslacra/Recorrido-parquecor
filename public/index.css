@@ -1,0 +1,247 @@
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: #d6d6d6;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* VISOR THREE.JS */
+
+#viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* LOGOTIPO */
+
+#heading {
+    position: fixed;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    pointer-events: none;
+}
+
+#heading img {
+    display: block;
+    width: 220px;
+    max-width: 65vw;
+    height: auto;
+}
+
+/* PANEL DE ENTRADA */
+
+#panel {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+
+    width: 380px;
+    max-width: calc(100vw - 60px);
+    padding: 28px;
+
+    color: #242424;
+    background: rgba(255, 255, 255, 0.94);
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 18px;
+
+    backdrop-filter: blur(15px);
+
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+
+    z-index: 20;
+}
+
+.subtitle {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #777;
+}
+
+#panel h1 {
+    font-size: 27px;
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+#panel p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #666;
+}
+
+#status {
+    font-size: 12px;
+}
+
+/* BOTÓN */
+
+#enter {
+    width: 100%;
+    padding: 15px;
+    margin-top: 8px;
+
+    color: white;
+    background: #242424;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#enter:hover {
+    background: #444;
+}
+
+#enter:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* INSTRUCCIONES */
+
+.instructions {
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid #ddd;
+}
+
+.instructions p {
+    font-size: 12px !important;
+    margin: 5px 0;
+}
+
+/* PUNTO CENTRAL DEL RECORRIDO */
+
+#crosshair {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+
+    width: 5px;
+    height: 5px;
+
+    transform: translate(-50%, -50%);
+
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 3px #555;
+
+    pointer-events: none;
+    z-index: 15;
+}
+
+/* CONTROLES TÁCTILES */
+
+.touch-look,
+#touch-controls button {
+    touch-action: none;
+    user-select: none;
+}
+
+#touch-controls button {
+    min-width: 48px;
+    min-height: 48px;
+    padding: 0 12px;
+    color: #fff;
+    background: rgba(32, 32, 32, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 12px;
+    font: bold 14px Arial, Helvetica, sans-serif;
+}
+
+#touch-controls button:active {
+    background: #555;
+}
+
+#exit-tour,
+.direction-pad {
+    position: fixed;
+    z-index: 20;
+}
+
+#exit-tour {
+    top: max(12px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+}
+
+body:has(#touch-controls:not([hidden])) #heading {
+    visibility: hidden;
+}
+
+.direction-pad {
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: max(12px, env(safe-area-inset-left));
+    display: grid;
+    grid-template-columns: repeat(3, 48px);
+    grid-template-areas:
+        ". up ."
+        "left down right";
+    gap: 5px;
+}
+
+#touch-controls .direction-pad button {
+    font-size: 22px;
+}
+
+.move-up { grid-area: up; }
+.move-left { grid-area: left; }
+.move-down { grid-area: down; }
+.move-right { grid-area: right; }
+
+/* PANTALLAS PEQUEÑAS */
+
+@media (max-width: 600px), (max-height: 500px) {
+    #panel {
+        bottom: max(12px, env(safe-area-inset-bottom));
+        left: max(12px, env(safe-area-inset-left));
+        right: max(12px, env(safe-area-inset-right));
+        width: auto;
+        max-width: 380px;
+        max-height: calc(100dvh - max(12px, env(safe-area-inset-top)) - max(12px, env(safe-area-inset-bottom)));
+        overflow-y: auto;
+        padding: 20px;
+    }
+
+    #panel h1 {
+        font-size: clamp(22px, 6vw, 27px);
+        margin: 10px 0;
+    }
+
+    #heading {
+        top: max(12px, env(safe-area-inset-top));
+    }
+
+    #heading img {
+        width: 170px;
+    }
+}

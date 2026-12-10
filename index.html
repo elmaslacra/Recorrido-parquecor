@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Parquecor | Recorrido interactivo</title>
+
+    <link rel="stylesheet" href="./public/index.css">
+</head>
+
+<body>
+
+    <!-- Logotipo -->
+    <header id="heading">
+        <img src="./xd.webp" alt="Parquecor">
+    </header>
+
+    <!-- Visor 3D -->
+    <div id="viewer"></div>
+
+    <!-- Pantalla de entrada -->
+    <div id="panel">
+
+        <span class="subtitle">EXPERIENCIA INTERACTIVA 3D</span>
+
+        <h1>Explora nuestro parque</h1>
+
+        <p>
+            Descubre nuestras instalaciones mediante
+            un recorrido libre en primera persona.
+        </p>
+
+        <p id="status">Cargando modelo 3D...</p>
+
+        <button id="enter" disabled>
+            Entrar al parque
+        </button>
+
+        <div id="desktop-instructions" class="instructions">
+            <p><strong>W A S D</strong> — Desplazamiento</p>
+            <p><strong>Ratón</strong> — Mirar alrededor</p>
+            <p><strong>ESC</strong> — Salir del recorrido</p>
+        </div>
+
+        <div id="touch-instructions" class="instructions" hidden>
+            <p>Mantén pulsadas las flechas para caminar.</p>
+            <p>Arrastra sobre el parque para mirar alrededor.</p>
+        </div>
+
+    </div>
+
+    <!-- Punto central -->
+    <div id="crosshair" hidden></div>
+
+    <div id="touch-controls" hidden>
+        <button id="exit-tour" type="button">Salir del recorrido</button>
+        <div class="direction-pad" role="group" aria-label="Desplazamiento">
+            <button type="button" class="move-up" data-key="ArrowUp" aria-label="Avanzar">↑</button>
+            <button type="button" class="move-left" data-key="ArrowLeft" aria-label="Ir a la izquierda">←</button>
+            <button type="button" class="move-down" data-key="ArrowDown" aria-label="Retroceder">↓</button>
+            <button type="button" class="move-right" data-key="ArrowRight" aria-label="Ir a la derecha">→</button>
+        </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+
+</body>
+</html>
